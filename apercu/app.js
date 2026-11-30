@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="52";
+var APPVER="53";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -673,14 +673,14 @@ function filtered(){
 function distinct(k){var s={};cur().items.forEach(function(i){var v=i[k];s[v==null?"":String(v)]=1;});return Object.keys(s);}
 
 /* ---------- rendu ---------- */
-function header(title,sub,isSection,backLabel){
- var h='<header class="top"><div class="wrap">';
+function header(title,sub,isSection,backLabel,extra){
+ var h='<header class="top'+(extra?' sticky':'')+'"><div class="wrap">';
  if(backLabel)h+='<button class="back" id="b-home" type="button">'+I.back+esc(backLabel)+'</button>';
  h+='<div class="hrow"><div class="htitle">'+(view==="home"?'<img class="hlogo" src="logo.png" alt="" width="58" height="66">':'')+'<div><h1>'+esc(title)+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div></div><div class="hbtns">';
  h+='<button class="btn" id="b-help" type="button" aria-label="Mode d\'emploi">?</button><button class="btn" id="b-qr" type="button">'+I.qr+'QR code</button>';
  if(isSection)h+='<button class="btn" id="b-pdf" type="button">'+I.pdf+'PDF</button>';
  h+='<button class="btn'+(admin.on?' on':'')+'" id="b-admin" type="button" aria-pressed="'+admin.on+'">'+I.key+(admin.on?(admin.name&&admin.scope?esc(admin.name):admin.demo?'Mode démo':'Mode admin'):'Admin')+'</button>';
- return h+'</div></div></div><div class="tape" aria-hidden="true"></div></header>';
+ return h+'</div></div>'+(extra?'<div class="hscan">'+extra+'</div>':'')+'</div><div class="tape" aria-hidden="true"></div></header>';
 }
 function previewBanner(){return PREVIEW?'<div class="preview"><div class="wrap">Aperçu <b>version '+esc(APPVER)+'</b> : les données ici sont une copie, la vraie page n\'est pas modifiée.</div></div>':'';}
 function footer(){return '<footer class="wrap">Consultation libre · modifications réservées aux administrateurs<br><span class="ver">Version '+esc(APPVER)+'</span></footer>';}
@@ -730,8 +730,7 @@ function tileHtml(nom,secs,attr,hint){
 }
 function renderHome(){
  saveCtx();
- var h=previewBanner()+header("EEL Basse‑Seine","Inventaire matériel · choisissez une section",false,"")+'<main class="wrap">';
- h+='<button type="button" class="btn primary bigctrl" id="b-find-home">'+I.cam+'Scanner / chercher dans tout le matériel</button>';
+ var h=previewBanner()+header("EEL Basse‑Seine","Inventaire matériel · choisissez une section",false,"",'<button type="button" class="btn primary bigctrl" id="b-find-home">'+I.cam+'Scanner / chercher dans tout le matériel</button>')+'<main class="wrap">';
  h+='<div class="tiles">';
  HOME.forEach(function(id){
   var g=grpById(id);
@@ -745,9 +744,10 @@ function renderHome(){
 function renderGroup(){
  saveCtx();
  var g=grpById(view);
- var h=previewBanner()+header(g.nom,"Choisissez une partie",false,g.parent?grpById(g.parent).nom:"Accueil")+'<main class="wrap">';
- if(g.id==="upk")h+='<button type="button" class="btn primary bigctrl" id="b-ctrl-start">'+I.check+'Réaliser un contrôle</button>';
- if(["epi","tst","gipfs","dstm"].indexOf(g.id)>-1)h+='<button type="button" class="btn primary bigctrl" id="b-find-scan">'+I.cam+'Scanner / chercher (n° de série, ICB…)</button>';
+ var gx='';
+ if(g.id==="upk")gx='<button type="button" class="btn primary bigctrl" id="b-ctrl-start">'+I.check+'Réaliser un contrôle</button>';
+ if(["epi","tst","gipfs","dstm","maltcc"].indexOf(g.id)>-1)gx='<button type="button" class="btn primary bigctrl" id="b-find-scan">'+I.cam+'Scanner / chercher (n° de série, ICB…)</button>';
+ var h=previewBanner()+header(g.nom,"Choisissez une partie",false,g.parent?grpById(g.parent).nom:"Accueil",gx)+'<main class="wrap">';
  h+='<div class="tiles">';
  childrenOf(g.id).forEach(function(c){h+=viewById(c.id)?campTile():tileHtml(c.nom,secById(c.id)?[c]:sectionsUnder(c.id),'data-sec="'+c.id+'"',secHint(c));});
  h+='</div></main>'+footer()+pubBar();
