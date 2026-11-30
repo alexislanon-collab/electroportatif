@@ -47,9 +47,8 @@ header.top .wrap{padding-block:14px}
 h1{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
 .sub{color:var(--muted);font-size:13px;margin-top:4px}
 .tape{height:8px;background:repeating-linear-gradient(-45deg,var(--tape) 0 12px,var(--tape-ink) 12px 24px)}
-header.top.sticky{position:sticky;top:0;z-index:6}
-.hscan{margin-top:12px}
-.hscan .bigctrl{margin-bottom:0}
+.btn.scanbtn{font-size:16px;font-weight:700;padding:11px 16px;background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.scanbtn svg{width:20px;height:20px}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
 .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
@@ -321,7 +320,7 @@ dd.r-bad b{color:var(--bad)}dd.r-warn b{color:var(--warn)}dd.r-ok b{color:var(--
 <body>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="app.js?v=53"></script>
+<script src="app.js?v=54"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
