@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="50";
+var APPVER="51";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -964,6 +964,36 @@ function dl(id,vals){return '<datalist id="'+id+'">'+vals.map(function(v){return
 function uniq(k){var s={};cur().items.forEach(function(i){if(i[k]!=null&&i[k]!=="")s[i[k]]=1;});return Object.keys(s).sort(natCmp);}
 function qrUrl(){return PAGE_URL+(view!=="home"?"#"+view:"");}
 
+/* Catalogue EPI : objet -> norme (saisie guidée + homogène). Modifiable. */
+var EPICAT=[
+ {des:"Connecteur",norme:"EN 362:2004"},
+ {des:"Mousqueton",norme:"EN 362:2004"},
+ {des:"Harnais",norme:"EN 361"},
+ {des:"Longe de maintien",norme:"EN 358"},
+ {des:"Longe absorbeur Y",norme:"EN 355:2002"},
+ {des:"Absorbeur d'énergie",norme:"EN 355:2002"},
+ {des:"Antichute à rappel automatique",norme:"EN 360"},
+ {des:"Antichute mobile",norme:"EN 353-2"},
+ {des:"Coulisseau",norme:"EN 353-2"},
+ {des:"ASAP",norme:"EN 12841 / EN 353-2"},
+ {des:"Corde",norme:"EN 1891"},
+ {des:"Ligne de vie corde",norme:"EN 1891"},
+ {des:"Ligne de vie temporaire",norme:"EN 795"},
+ {des:"Sangle",norme:"EN 795 B:2012"},
+ {des:"Sangle d'ancrage",norme:"EN 795 B:2012"},
+ {des:"Pur anneau",norme:"EN 795 / EN 566"},
+ {des:"Poulie",norme:"EN 12278"},
+ {des:"Bloqueur / poignée",norme:"EN 567"},
+ {des:"Descendeur",norme:"EN 12841 / EN 341"},
+ {des:"Réchappe",norme:"EN 341 / EN 1496"},
+ {des:"Casque",norme:"EN 397"},
+ {des:"Casque isolant",norme:"EN 397 / EN 50365"},
+ {des:"Casquette anti-heurt",norme:"EN 812:2012"},
+ {des:"Gants",norme:"EN 388"},
+ {des:"Lunettes",norme:"EN 166"},
+ {des:"Chaussures de sécurité",norme:"EN ISO 20345"}
+];
+function epiNorme(des){des=String(des||"").trim().toLowerCase();for(var i=0;i<EPICAT.length;i++){if(EPICAT[i].des.toLowerCase()===des)return EPICAT[i].norme;}return null;}
 function formField(f,it){
  var id="f-"+f.k,v=it[f.k],cls='field'+(f.full||f.t==="area"||f.t==="flags"||f.t==="results"?' full':'');
  if(f.t==="history"){return '<div class="'+cls+'"><span class="flabel">'+esc(f.l)+'</span>'+histHtml(it[f.k])+'</div>';}
@@ -1237,7 +1267,10 @@ function renderSheet(){
   h+='<form id="f-item"><div class="fgrid">';
   h+=T.fields.map(function(f){return formField(f,it);}).join("");
   if(!T.noCmd)h+='<div class="field full cmdbox"><label class="cb"><input type="checkbox" id="f-commander"'+(it.commander?' checked':'')+'> À commander</label><input id="f-cmd_note" value="'+esc(it.cmd_note)+'" placeholder="Ex. : 2 unités, remplacer la lame…" aria-label="Note de commande"></div>';
-  h+='</div>'+T.fields.filter(function(f){return f.dl;}).map(function(f){return dl("dl-"+f.k,uniq(f.k));}).join("");
+  h+='</div>'+T.fields.filter(function(f){return f.dl;}).map(function(f){
+    if(T===TYPES.epi&&f.k==="designation")return dl("dl-"+f.k,EPICAT.map(function(c){return c.des;}));
+    if(T===TYPES.epi&&f.k==="norme")return dl("dl-"+f.k,EPICAT.map(function(c){return c.norme;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+    return dl("dl-"+f.k,uniq(f.k));}).join("");
   h+='<div class="actions"><div class="row">';
   if(sheet.mode==="edit")h+='<button class="btn danger'+(sheet.armed?' armed':'')+'" id="s-del" type="button">'+(sheet.armed?'Confirmer la suppression':'Supprimer')+'</button><button class="btn" id="s-dup" type="button">Dupliquer</button>';
   h+='</div><div class="row"><button class="btn" id="s-close" type="button">Annuler</button><button class="btn" type="submit" id="s-next">Enregistrer et suivant</button><button class="btn primary" type="submit">Enregistrer</button></div></div></form>';
@@ -1817,6 +1850,7 @@ app.addEventListener("keydown",function(e){
  var t=e.target;if((e.key==="Enter"||e.key===" ")&&t.classList&&t.classList.contains("item")&&t.dataset.id&&T){e.preventDefault();sheet={mode:admin.on?"edit":"view",id:t.dataset.id};render();}
 });
 app.addEventListener("input",function(e){
+ if(e.target.id==="f-designation"&&T===TYPES.epi){var nf=document.getElementById("f-norme"),nn=epiNorme(e.target.value);if(nf&&nn&&!nf.value.trim())nf.value=nn;return;}
  if(e.target.id==="q"){ui.q=e.target.value;render();return;}
  if(e.target.id==="id-icb"){sheet.q=e.target.value;sheet.okMsg="";if(sheet.cam&&!sheet.frozen&&e.target.value.trim()){stopCamera();sheet.cam=false;sheet.camerr="";}render();return;}
 });
