@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="51";
+var APPVER="52";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -966,21 +966,25 @@ function qrUrl(){return PAGE_URL+(view!=="home"?"#"+view:"");}
 
 /* Catalogue EPI : objet -> norme (saisie guidée + homogène). Modifiable. */
 var EPICAT=[
- {des:"Connecteur",norme:"EN 362:2004"},
- {des:"Mousqueton",norme:"EN 362:2004"},
- {des:"Harnais",norme:"EN 361"},
+ {des:"Harnais antichute",norme:"EN 361"},
+ {des:"Ceinture à cuissardes",norme:"EN 813"},
+ {des:"Ceinture de maintien",norme:"EN 358"},
+ {des:"Longe",norme:"EN 354"},
  {des:"Longe de maintien",norme:"EN 358"},
- {des:"Longe absorbeur Y",norme:"EN 355:2002"},
- {des:"Absorbeur d'énergie",norme:"EN 355:2002"},
+ {des:"Longe absorbeur",norme:"EN 354 / EN 355"},
+ {des:"Absorbeur d'énergie",norme:"EN 355"},
  {des:"Antichute à rappel automatique",norme:"EN 360"},
- {des:"Antichute mobile",norme:"EN 353-2"},
+ {des:"Antichute mobile sur support rigide",norme:"EN 353-1"},
+ {des:"Antichute mobile sur support flexible",norme:"EN 353-2"},
  {des:"Coulisseau",norme:"EN 353-2"},
  {des:"ASAP",norme:"EN 12841 / EN 353-2"},
+ {des:"Connecteur",norme:"EN 362"},
+ {des:"Mousqueton",norme:"EN 362"},
  {des:"Corde",norme:"EN 1891"},
  {des:"Ligne de vie corde",norme:"EN 1891"},
  {des:"Ligne de vie temporaire",norme:"EN 795"},
- {des:"Sangle",norme:"EN 795 B:2012"},
- {des:"Sangle d'ancrage",norme:"EN 795 B:2012"},
+ {des:"Sangle",norme:"EN 795 B"},
+ {des:"Sangle d'ancrage",norme:"EN 795 B"},
  {des:"Pur anneau",norme:"EN 795 / EN 566"},
  {des:"Poulie",norme:"EN 12278"},
  {des:"Bloqueur / poignée",norme:"EN 567"},
@@ -988,7 +992,7 @@ var EPICAT=[
  {des:"Réchappe",norme:"EN 341 / EN 1496"},
  {des:"Casque",norme:"EN 397"},
  {des:"Casque isolant",norme:"EN 397 / EN 50365"},
- {des:"Casquette anti-heurt",norme:"EN 812:2012"},
+ {des:"Casquette anti-heurt",norme:"EN 812"},
  {des:"Gants",norme:"EN 388"},
  {des:"Lunettes",norme:"EN 166"},
  {des:"Chaussures de sécurité",norme:"EN ISO 20345"}
