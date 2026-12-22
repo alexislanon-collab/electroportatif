@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="56";
+var APPVER="57";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -694,6 +694,8 @@ function render(){
  if(view==="home")renderHome();else if(grpById(view))renderGroup();else if(view==="campagne")renderCamp();else if(view==="aide")renderHelp();else renderSection();
  afterRender(fid,ss);
 }
+/* re-render en conservant la position de défilement (contrôle à la suite, sans remonter) */
+function reRenderKeep(){var y=window.pageYOffset||document.documentElement.scrollTop||0;render();window.scrollTo(0,y);}
 
 function tileStats(secs){
  var r={loaded:true,err:false,ok:0,lines:0,pcs:0,tags:{},cmd:0,inv:false,draft:false,date:"",okWord:""};
@@ -1814,7 +1816,7 @@ app.addEventListener("click",function(e){
   scanFeedback();scanNext("⚠️ « "+fnom+" » : Réformé. Au suivant.");return;
  }
  if(t.dataset&&t.dataset.sid&&t.dataset.id&&t.classList.contains("idrow")){if(t.dataset.dom==="find"){stopCamera();sheet.found={sid:t.dataset.sid,id:t.dataset.id};sheet.reformArm=false;sheet.reformMsg="";sheet.presentMsg="";render();return;}stopCamera();sheet={mode:"controle",id:t.dataset.id,sid:t.dataset.sid,ans:{},fromScan:true};render();return;}
- if(sheet&&sheet.mode==="controle"&&t.dataset&&t.dataset.q&&t.dataset.v){syncControl();sheet.ans[t.dataset.q]=t.dataset.v;render();return;}
+ if(sheet&&sheet.mode==="controle"&&t.dataset&&t.dataset.q&&t.dataset.v){syncControl();sheet.ans[t.dataset.q]=t.dataset.v;reRenderKeep();return;}
  if(t.id==="cf-save"){
   var csid0=sheet.sid||curSid;if(!canControl(csid0)){sheet=null;admin.msg="Cette partie n'est pas dans votre périmètre : contrôle non enregistré.";render();return;}
   syncControl();var a=sheet.ans,verif=(a.__verif||"").trim(),date=(a.__date||"").trim()||frToday();
@@ -1862,8 +1864,8 @@ app.addEventListener("input",function(e){
 });
 app.addEventListener("change",function(e){
  var t=e.target;
- if(t.dataset&&t.dataset.act){syncControl();sheet.ans[t.dataset.act]=t.checked?"OUI":"";render();return;}
- if(t.dataset&&t.dataset.opt){syncControl();sheet.ans[t.dataset.opt]=t.checked?"OUI":"";render();return;}
+ if(t.dataset&&t.dataset.act){syncControl();sheet.ans[t.dataset.act]=t.checked?"OUI":"";reRenderKeep();return;}
+ if(t.dataset&&t.dataset.opt){syncControl();sheet.ans[t.dataset.opt]=t.checked?"OUI":"";reRenderKeep();return;}
  if(t.classList.contains("fsel")){ui.f[t.dataset.f]=t.value;render();return;}
  if(t.id==="f-ry"){ui.ry=t.value;ui.rv="";render();return;}
  if(t.id==="f-rv"){ui.rv=t.value;render();return;}
