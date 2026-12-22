@@ -129,6 +129,7 @@ h1{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;margi
 .notice{font-size:13px;padding:8px 12px;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
 footer{padding-block:24px;color:var(--muted);font-size:12px;text-align:center}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(16px);opacity:.6}}}
+.sheet.noanim{animation:none}
 .notice.ok{background:var(--ok-bg);color:var(--ok)}
 .help{font-size:14px;color:var(--muted);margin:0 0 12px}
 .item.inv{grid-template-columns:auto minmax(0,1fr) auto;align-items:center}
@@ -320,7 +321,7 @@ dd.r-bad b{color:var(--bad)}dd.r-warn b{color:var(--warn)}dd.r-ok b{color:var(--
 <body>
 <div id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script src="app.js?v=57"></script>
+<script src="app.js?v=58"></script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>

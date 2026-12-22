@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="57";
+var APPVER="58";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -694,8 +694,15 @@ function render(){
  if(view==="home")renderHome();else if(grpById(view))renderGroup();else if(view==="campagne")renderCamp();else if(view==="aide")renderHelp();else renderSection();
  afterRender(fid,ss);
 }
-/* re-render en conservant la position de défilement (contrôle à la suite, sans remonter) */
-function reRenderKeep(){var y=window.pageYOffset||document.documentElement.scrollTop||0;render();window.scrollTo(0,y);}
+/* re-render en conservant la position de défilement (fenêtre ET fiche) pour enchaîner le contrôle sans remonter */
+var noAnim=false;
+function reRenderKeep(){
+ var sh=document.querySelector(".sheet"),sy=sh?sh.scrollTop:0;
+ var wy=window.pageYOffset||document.documentElement.scrollTop||0;
+ noAnim=true;render();noAnim=false;
+ window.scrollTo(0,wy);
+ var sh2=document.querySelector(".sheet");if(sh2)sh2.scrollTop=sy;
+}
 
 function tileStats(secs){
  var r={loaded:true,err:false,ok:0,lines:0,pcs:0,tags:{},cmd:0,inv:false,draft:false,date:"",okWord:""};
@@ -1139,7 +1146,7 @@ function histHtml(hh){
  }).join("")+'</ol>';
 }
 function renderSheet(){
- var h='<div class="sheet-bg" id="sheet-bg"><div class="sheet" role="dialog" aria-modal="true">';
+ var h='<div class="sheet-bg" id="sheet-bg"><div class="sheet'+(noAnim?' noanim':'')+'" role="dialog" aria-modal="true">';
  if(sheet.mode==="qr"){
   var nm=view==="home"?"l'accueil":grpById(view)?"la partie "+grpById(view).nom:"la section "+secById(curSid).nom;
   h+='<h3>Accès rapide</h3><div class="qrbox"><div class="qr" id="qr"></div><p>Ce QR code ouvre directement '+esc(nm)+'. Scannez-le avec l\'appareil photo du téléphone.</p><code>'+esc(qrUrl())+'</code></div><div class="actions"><span></span><button class="btn primary" id="s-close" type="button">Fermer</button></div>';
