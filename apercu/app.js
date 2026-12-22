@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="55";
+var APPVER="56";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -432,16 +432,16 @@ var admin={on:false,demo:false,token:"",draft:null,busy:false,msg:"",ok:"",arm:"
    scope null = admin complet (Alexis). Le jeton GitHub de publication est fourni
    dans la clé après « ~ » (jamais stocké dans le code public). */
 var KEYS={
- "miguel-rd47":{nom:"Miguel",scope:["upk","dstm","vehicules"]},
+ "miguel-rd47":{nom:"Miguel",scope:["upkctrl","dstm","vehicules"]},
  "david-kp28":{nom:"David",scope:["upk"]},
- "remy-nv54":{nom:"Remy",scope:["upk","tst"]},
- "james-gf19":{nom:"James",scope:["upk","gipfs"]},
- "franck-ep63":{nom:"Franck",scope:["upk","epi"]},
- "mathieu-ha86":{nom:"Mathieu",scope:["upk","epi"]},
+ "remy-nv54":{nom:"Remy",scope:["upkctrl","tst"]},
+ "james-gf19":{nom:"James",scope:["upkctrl","gipfs"]},
+ "franck-ep63":{nom:"Franck",scope:["upkctrl","epi"]},
+ "mathieu-ha86":{nom:"Mathieu",scope:["upkctrl","epi"]},
  "fabrice-ro11":{nom:"Fabrice",scope:[]},
- "leo-mc73":{nom:"Léo",scope:["maltcc","upk"]}
+ "leo-mc73":{nom:"Léo",scope:["maltcc","upkctrl"]}
 };
-var DOMLABEL={electro:"Électroportatif",upk:"UPK",tst:"TST",gipfs:"GIPFS",dstm:"DSTM",epi:"EPI",vehicules:"Véhicules",maltcc:"MALT/CC"};
+var DOMLABEL={electro:"Électroportatif",upk:"UPK",upkctrl:"Contrôle UPK",tst:"TST",gipfs:"GIPFS",dstm:"DSTM",epi:"EPI",vehicules:"Véhicules",maltcc:"MALT/CC"};
 function domOf(sid){
  if(sid==="electroportatif")return "electro";
  if(/^upk/.test(sid))return "upk";
@@ -453,6 +453,8 @@ function domOf(sid){
  return "tst";
 }
 function canEditSec(sid){return !!(admin.on&&(admin.scope==null||(sid&&admin.scope.indexOf(domOf(sid))>=0)));}
+/* droit de réaliser un contrôle : comme l'édition, plus « Contrôle UPK » sur la partie UPK */
+function canControl(sid){return !!(admin.on&&(admin.scope==null||canEditSec(sid)||(domOf(sid)==="upk"&&admin.scope.indexOf("upkctrl")>=0)));}
 function scopeLabel(sc){return (sc&&sc.length)?sc.map(function(d){return DOMLABEL[d]||d;}).join(", "):"consultation seule";}
 var sheet=null;
 var app=document.getElementById("app");
@@ -898,7 +900,7 @@ function renderSection(){
  }
  h+='</main>'+footer();
  var cc=changeCount();
- if(admin.on&&cc&&canEditSec(view))h+='<div class="spacer"></div><div class="pub" role="region" aria-label="Publication"><div class="wrap"><span>'+(admin.demo?'Mode démo · '+cc+' modif. (non enregistrée'+(cc>1?'s':'')+')':cc+' modification'+(cc>1?'s':'')+' en brouillon')+'</span><div class="row"><button class="btn ghost" id="b-discard" type="button">Annuler tout</button>'+(admin.demo?'<button class="btn" type="button" disabled>Démo — non enregistré</button>':'<button class="btn" id="b-pub" type="button"'+(admin.busy?' disabled':'')+'>'+(admin.busy?'Publication…':'Publier pour l\'équipe')+'</button>')+'</div></div></div>';
+ if(admin.on&&cc&&canControl(view))h+='<div class="spacer"></div><div class="pub" role="region" aria-label="Publication"><div class="wrap"><span>'+(admin.demo?'Mode démo · '+cc+' modif. (non enregistrée'+(cc>1?'s':'')+')':cc+' modification'+(cc>1?'s':'')+' en brouillon')+'</span><div class="row"><button class="btn ghost" id="b-discard" type="button">Annuler tout</button>'+(admin.demo?'<button class="btn" type="button" disabled>Démo — non enregistré</button>':'<button class="btn" id="b-pub" type="button"'+(admin.busy?' disabled':'')+'>'+(admin.busy?'Publication…':'Publier pour l\'équipe')+'</button>')+'</div></div></div>';
  if(sheet)h+=renderSheet();
  app.innerHTML=h;
 }
@@ -1814,7 +1816,7 @@ app.addEventListener("click",function(e){
  if(t.dataset&&t.dataset.sid&&t.dataset.id&&t.classList.contains("idrow")){if(t.dataset.dom==="find"){stopCamera();sheet.found={sid:t.dataset.sid,id:t.dataset.id};sheet.reformArm=false;sheet.reformMsg="";sheet.presentMsg="";render();return;}stopCamera();sheet={mode:"controle",id:t.dataset.id,sid:t.dataset.sid,ans:{},fromScan:true};render();return;}
  if(sheet&&sheet.mode==="controle"&&t.dataset&&t.dataset.q&&t.dataset.v){syncControl();sheet.ans[t.dataset.q]=t.dataset.v;render();return;}
  if(t.id==="cf-save"){
-  var csid0=sheet.sid||curSid;if(!canEditSec(csid0)){sheet=null;admin.msg="Cette partie n'est pas dans votre périmètre : contrôle non enregistré.";render();return;}
+  var csid0=sheet.sid||curSid;if(!canControl(csid0)){sheet=null;admin.msg="Cette partie n'est pas dans votre périmètre : contrôle non enregistré.";render();return;}
   syncControl();var a=sheet.ans,verif=(a.__verif||"").trim(),date=(a.__date||"").trim()||frToday();
   if(verif)lsSet(VKEY,verif);
   var csid=sheet.sid||curSid;
