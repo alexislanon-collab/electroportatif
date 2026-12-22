@@ -1,9 +1,9 @@
 {
-"config":{"titre":"Mâchoires","inventaire":"","maj":"2026-10-24"},
+"config":{"titre":"Mâchoires","inventaire":"","maj":"2026-12-22"},
 "items":[
   {"designation":"Mâchoire (vide2)","cable":"Ø9-10.7","icb":"?","frappe":"?","cesar":"1567","date_ctrl":"29/09/2026","statut":"Détruit","commentaire":"Envoyé en entreprise agréée · Détruit","history":[],"id":"um001"},
   {"designation":"Mâchoire 12025","cable":"Ø9-10.7","icb":"DIA3-0033551","frappe":"?","cesar":"12025","date_ctrl":"29/09/2026","statut":"Conforme","commentaire":"","history":[{"date":"12/12/2023","verif":"VAUQUELIN","obs":"RAS"}],"id":"um002"},
-  {"designation":"Mâchoire 1556","cable":"Ø9-10.7","icb":"DIA1-0014922","frappe":"76011","cesar":"1556","date_ctrl":"29/09/2026","statut":"Conforme","commentaire":"","history":[{"date":"12/12/2023","verif":"VAUQUELIN","obs":"RAS"}],"id":"um003"},
+  {"designation":"Mâchoire 1556","cable":"Ø9-10.7","icb":"DIA1-0014922","frappe":"76011","cesar":"1556","date_ctrl":"22/12/2026","statut":"Conforme","commentaire":"","history":[{"date":"12/12/2023","verif":"VAUQUELIN","obs":"RAS"},{"date":"22/12/2026","verif":"David","obs":"Ras","statut":"Conforme","reponses":{"m1":"OUI","m2":"NON","m3":"NON","m4":"NON","m5":"NON","m6":"NON","m7":"NON","m8":"NON","m9":"NON","m10":"NON","m11":"OUI"}}],"id":"um003"},
   {"designation":"Mâchoire 1557","cable":"Ø9-10.7","icb":"DIA1-0014923","frappe":"76008","cesar":"1557","date_ctrl":"29/09/2026","statut":"Détruit","commentaire":"Envoyé en entreprise agréée · Détruit","history":[],"id":"um004"},
   {"designation":"Mâchoire 1558","cable":"Ø9-10.7","icb":"DIA1-0014922","frappe":"76015","cesar":"1558","date_ctrl":"29/09/2026","statut":"Détruit","commentaire":"Envoyé en entreprise agréée · Détruit","history":[],"id":"um005"},
   {"designation":"Mâchoire 1559","cable":"Ø9-10.7","icb":"DIA1-0014920","frappe":"76014","cesar":"1559","date_ctrl":"29/09/2026","statut":"Détruit","commentaire":"Envoyé en entreprise agréée · Détruit","history":[],"id":"um006"},
