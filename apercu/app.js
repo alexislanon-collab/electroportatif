@@ -412,7 +412,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="54";
+var APPVER="55";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -438,7 +438,8 @@ var KEYS={
  "james-gf19":{nom:"James",scope:["upk","gipfs"]},
  "franck-ep63":{nom:"Franck",scope:["upk","epi"]},
  "mathieu-ha86":{nom:"Mathieu",scope:["upk","epi"]},
- "fabrice-ro11":{nom:"Fabrice",scope:[]}
+ "fabrice-ro11":{nom:"Fabrice",scope:[]},
+ "leo-mc73":{nom:"Léo",scope:["maltcc","upk"]}
 };
 var DOMLABEL={electro:"Électroportatif",upk:"UPK",tst:"TST",gipfs:"GIPFS",dstm:"DSTM",epi:"EPI",vehicules:"Véhicules",maltcc:"MALT/CC"};
 function domOf(sid){
