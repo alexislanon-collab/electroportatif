@@ -8,8 +8,13 @@
   {
    "id": "bb1",
    "designation": "Bloc béton STH",
+   "ft": "",
+   "poids": "",
    "nombre": "",
-   "dimension": "",
+   "diametre": "",
+   "longueur": "",
+   "largeur": "",
+   "hauteur": "",
    "localisation": "",
    "etat": "En service",
    "commentaire": ""
@@ -17,8 +22,13 @@
   {
    "id": "bb2",
    "designation": "Bloc béton pour poteau bois",
+   "ft": "",
+   "poids": "",
    "nombre": "",
-   "dimension": "",
+   "diametre": "",
+   "longueur": "",
+   "largeur": "",
+   "hauteur": "",
    "localisation": "",
    "etat": "En service",
    "commentaire": ""
@@ -26,8 +36,13 @@
   {
    "id": "bb3",
    "designation": "Bloc béton « plat »",
-   "nombre": "",
-   "dimension": "",
+   "ft": "",
+   "poids": "",
+   "nombre": "96",
+   "diametre": "",
+   "longueur": "",
+   "largeur": "",
+   "hauteur": "",
    "localisation": "",
    "etat": "En service",
    "commentaire": ""
