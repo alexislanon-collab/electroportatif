@@ -195,7 +195,7 @@ var TYPES={
    {k:"commentaire",l:"Observations",t:"area",full:1},
    {k:"history",l:"Historique des contrôles",t:"history",full:1}
   ],
-  status:{key:"statut",opts:[["Conforme","Conforme","ok"],["À recontrôler","À recontrôler","warn"],["Non conforme","Non conforme","bad"],["À contrôler","À contrôler","warn"],["Détruit","Détruit","off"],["","Non renseigné","none"]],def:"À contrôler"},
+  status:{key:"statut",opts:[["Conforme","Conforme","ok"],["À recontrôler","À recontrôler","warn"],["Non conforme","Non conforme","bad"],["À contrôler","À contrôler","warn"],["Non présenté","Non présenté","warn"],["Détruit","Détruit","off"],["","Non renseigné","none"]],def:"À contrôler"},
   revalid:{months:12,ok:["Conforme"]},
   filters:[{k:"cable",l:"Toutes les réf. câble",sort:"natural"},{missing:"icb",l:"Tous les ICB",lm:"ICB à saisir"}],
   pdf:[["designation","Désignation",34],["cable","Réf. câble",24],["icb","ICB",28],["frappe","Frappé",18],["cesar","CESAR",12],["date_ctrl","Contrôle",18],["$status","Conformité",24],["$com","Observations",0]]
@@ -430,7 +430,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="60";
+var APPVER="61";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
