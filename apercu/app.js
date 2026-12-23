@@ -395,7 +395,7 @@ TYPES.chassis={
 };
 SECTIONS.push(
  {id:"dstm-machines",nom:"Machines",parent:"dstm",file:"dstm-machines.json",type:"outil",pre:"dm",hint:"Treuils TESMEC (freineuse 4,5 t, 3,5 t)"},
- {id:"dstm-chassis",nom:"Châssis",parent:"dstm",file:"dstm-chassis.json",type:"chassis",pre:"dx",hint:"Châssis 10 t et 7,5 t · moteur, flexible, axe, frein à disque"}
+ {id:"dstm-chassis",nom:"Châssis porte touret",parent:"dstm",file:"dstm-chassis.json",type:"chassis",pre:"dx",hint:"Châssis 10 t et 7,5 t · moteur, flexible, axe, frein à disque"}
 );
 /* ----- Matériel : Groupe électrogène (groupes, brouettes, découpeuses) ----- */
 TYPES.groupe={
@@ -437,11 +437,28 @@ TYPES.bloc={
  pdf:[["designation","Type de bloc",24],["ft","FT",12],["poids","Poids",12],["nombre","Stock",10],["diametre","Ø adm.",12],["longueur","L",8],["largeur","l",8],["hauteur","h",8],["$status","État",0]]
 };
 SECTIONS.push({id:"dstm-blocs",nom:"Blocs béton",parent:"dstm",file:"dstm-blocs.json",type:"bloc",pre:"bb",hint:"Blocs béton STH, poteau bois, plat"});
+/* ----- DSTM : châssis pour bloc béton ----- */
+TYPES.chassisbloc={
+ title:["designation"],groupLabel:"Châssis pour bloc béton",ok:"en service",
+ fields:[
+  {k:"designation",l:"Désignation",req:1,full:1,dl:1},
+  {k:"nombre",l:"Nombre en stock",t:"num",meta:"Stock"},
+  {k:"dimension",l:"Dimension",dl:1,meta:"Dim."},
+  {k:"localisation",l:"Localisation",dl:1,meta:"Lieu"},
+  {k:"etat",l:"État",t:"status"},
+  {k:"commentaire",l:"Observation",t:"area",full:1}
+ ],
+ status:{key:"etat",opts:[["En service","En service","ok"],["À commander","À commander","warn"],["HS","Hors service","bad"],["","Non renseigné","none"]],def:"En service"},
+ autoCmd:function(i,st){return st==="À commander"?"À commander":"";},
+ filters:[{k:"dimension",l:"Toutes les dimensions"}],
+ pdf:[["designation","Désignation",30],["nombre","Stock",12],["dimension","Dimension",20],["localisation","Localisation",0],["$status","État",18]]
+};
+SECTIONS.push({id:"dstm-chassisbloc",nom:"Châssis pour bloc béton",parent:"dstm",file:"dstm-chassisbloc.json",type:"chassisbloc",pre:"cb",hint:"Châssis de manutention des blocs béton"});
 var VIEWS=[{id:"campagne",nom:"Campagne de contrôle",parent:"tst",hint:"Chargement du camion, résultats, réparations"},{id:"aide",nom:"Mode d'emploi",hidden:1}];
 function viewById(id){return VIEWS.filter(function(v){return v.id===id;})[0]||null;}
 function grpById(id){return GROUPS.filter(function(g){return g.id===id;})[0]||null;}
 function childrenOf(gid){var out=[];SECTIONS.forEach(function(s){if(s.parent===gid&&!s.hidden)out.push(s);});GROUPS.forEach(function(g){if(g.parent===gid)out.push(g);});VIEWS.forEach(function(v){if(v.parent===gid)out.push(v);});
- /* ordre d'affichage dans TST */var ord=["electroportatif","upk","materiel-groupe","upk-machoires","upk-fourreaux","dstm-cablette","dstm-conso","dstm-machines","dstm-chassis","dstm-blocs","gipfs-noir","gipfs-jaune","gipfs-orange","gipfs-gris","gipfs-violet","gipfs-blanc","tst-materiel","tst-cordes","campagne","camion","tst-conso","tst-dotation","tst-levage","tst-camion"];out.sort(function(a,b){return ord.indexOf(a.id)-ord.indexOf(b.id);});return out;}
+ /* ordre d'affichage dans TST */var ord=["electroportatif","upk","materiel-groupe","upk-machoires","upk-fourreaux","dstm-cablette","dstm-conso","dstm-machines","dstm-chassis","dstm-blocs","dstm-chassisbloc","gipfs-noir","gipfs-jaune","gipfs-orange","gipfs-gris","gipfs-violet","gipfs-blanc","tst-materiel","tst-cordes","campagne","camion","tst-conso","tst-dotation","tst-levage","tst-camion"];out.sort(function(a,b){return ord.indexOf(a.id)-ord.indexOf(b.id);});return out;}
 function sectionsUnder(gid){var out=[];childrenOf(gid).forEach(function(c){if(secById(c.id))out.push(c);else if(grpById(c.id))out=out.concat(sectionsUnder(c.id));});return out;}
 function secById(id){return SECTIONS.filter(function(s){return s.id===id;})[0]||null;}
 
@@ -452,7 +469,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="63";
+var APPVER="64";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};

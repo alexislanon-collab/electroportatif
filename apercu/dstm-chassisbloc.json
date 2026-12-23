@@ -1,0 +1,18 @@
+{
+ "config": {
+  "titre": "Châssis pour bloc béton",
+  "inventaire": "",
+  "maj": "2026-12-23"
+ },
+ "items": [
+  {
+   "id": "cb1",
+   "designation": "Châssis pour bloc béton",
+   "nombre": "",
+   "dimension": "",
+   "localisation": "",
+   "etat": "En service",
+   "commentaire": ""
+  }
+ ]
+}
