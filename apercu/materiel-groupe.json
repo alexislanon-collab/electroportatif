@@ -1,0 +1,152 @@
+{
+ "config": {
+  "titre": "Groupe électrogène",
+  "inventaire": "",
+  "maj": "2026-12-23"
+ },
+ "items": [
+  {
+   "designation": "Honda E 20i",
+   "num": "6",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Camion MAN",
+   "id": "ge1",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "3",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Réserve",
+   "id": "ge2",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "1",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Réserve",
+   "id": "ge3",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "2 / 4",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Réserve",
+   "commentaire": "Un seul appareil portant les numéros 2 et 4",
+   "id": "ge4",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "7",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Caravane",
+   "id": "ge5",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "5",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Unimog AT",
+   "id": "ge6",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "8",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "TST",
+   "id": "ge7",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 10i",
+   "num": "9",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR4HSB",
+   "huile": "0,25 L",
+   "affectation": "TST",
+   "id": "ge8",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "NTR 550",
+   "num": "1",
+   "famille": "Brouettes",
+   "bougie": "BPR6ES",
+   "huile": "0,60 L",
+   "affectation": "Atelier",
+   "id": "ge9",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Hydrostatique",
+   "num": "2",
+   "famille": "Brouettes",
+   "bougie": "BPR6ES",
+   "huile": "0,60 L",
+   "affectation": "Atelier",
+   "id": "ge10",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "NTR 550",
+   "num": "3",
+   "famille": "Brouettes",
+   "bougie": "BPR6ES",
+   "huile": "0,60 L",
+   "affectation": "Atelier",
+   "id": "ge11",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Stihl TS410",
+   "num": "1",
+   "famille": "Découpeuses",
+   "bougie": "PPMR7A",
+   "huile": "",
+   "affectation": "Atelier",
+   "commentaire": "2 temps (mélange)",
+   "id": "ge12",
+   "etat": "En service"
+  },
+  {
+   "designation": "Stihl TS400",
+   "num": "2",
+   "famille": "Découpeuses",
+   "bougie": "PPMR7A",
+   "huile": "",
+   "affectation": "Atelier",
+   "commentaire": "2 temps (mélange)",
+   "id": "ge13",
+   "etat": "En service"
+  }
+ ]
+}

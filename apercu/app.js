@@ -397,11 +397,29 @@ SECTIONS.push(
  {id:"dstm-machines",nom:"Machines",parent:"dstm",file:"dstm-machines.json",type:"outil",pre:"dm",hint:"Treuils TESMEC (freineuse 4,5 t, 3,5 t)"},
  {id:"dstm-chassis",nom:"Châssis",parent:"dstm",file:"dstm-chassis.json",type:"chassis",pre:"dx",hint:"Châssis 10 t et 7,5 t · moteur, flexible, axe, frein à disque"}
 );
+/* ----- Matériel : Groupe électrogène (groupes, brouettes, découpeuses) ----- */
+TYPES.groupe={
+ title:["designation"],group:"famille",groupSort:"natural",ok:"en service",
+ fields:[
+  {k:"designation",l:"Modèle",req:1,full:1,dl:1},
+  {k:"famille",l:"Type",dl:1,meta:"Type"},
+  {k:"num",l:"Numéro",mono:1,meta:"N°"},
+  {k:"bougie",l:"Bougie (NGK)",mono:1,dl:1,meta:"Bougie"},
+  {k:"huile",l:"Huile",dl:1,meta:"Huile"},
+  {k:"affectation",l:"Affectation",dl:1,meta:"Affecté"},
+  {k:"etat",l:"État",t:"status"},
+  {k:"commentaire",l:"Observation",t:"area",full:1}
+ ],
+ status:{key:"etat",opts:[["En service","En service","ok"],["À réviser","À réviser","warn"],["HS","Hors service","bad"],["","Non renseigné","none"]],def:"En service"},
+ filters:[{k:"famille",l:"Tous les types"},{k:"affectation",l:"Toutes les affectations"}],
+ pdf:[["designation","Modèle",22],["num","N°",10],["famille","Type",20],["bougie","Bougie",16],["huile","Huile",12],["affectation","Affectation",0],["$status","État",18]]
+};
+SECTIONS.push({id:"materiel-groupe",nom:"Groupe électrogène",parent:"materiel",file:"materiel-groupe.json",type:"groupe",pre:"ge",hint:"Groupes électrogènes, brouettes, découpeuses · bougies et huile"});
 var VIEWS=[{id:"campagne",nom:"Campagne de contrôle",parent:"tst",hint:"Chargement du camion, résultats, réparations"},{id:"aide",nom:"Mode d'emploi",hidden:1}];
 function viewById(id){return VIEWS.filter(function(v){return v.id===id;})[0]||null;}
 function grpById(id){return GROUPS.filter(function(g){return g.id===id;})[0]||null;}
 function childrenOf(gid){var out=[];SECTIONS.forEach(function(s){if(s.parent===gid&&!s.hidden)out.push(s);});GROUPS.forEach(function(g){if(g.parent===gid)out.push(g);});VIEWS.forEach(function(v){if(v.parent===gid)out.push(v);});
- /* ordre d'affichage dans TST */var ord=["electroportatif","upk","upk-machoires","upk-fourreaux","dstm-cablette","dstm-conso","dstm-machines","dstm-chassis","gipfs-noir","gipfs-jaune","gipfs-orange","gipfs-gris","gipfs-violet","gipfs-blanc","tst-materiel","tst-cordes","campagne","camion","tst-conso","tst-dotation","tst-levage","tst-camion"];out.sort(function(a,b){return ord.indexOf(a.id)-ord.indexOf(b.id);});return out;}
+ /* ordre d'affichage dans TST */var ord=["electroportatif","upk","materiel-groupe","upk-machoires","upk-fourreaux","dstm-cablette","dstm-conso","dstm-machines","dstm-chassis","gipfs-noir","gipfs-jaune","gipfs-orange","gipfs-gris","gipfs-violet","gipfs-blanc","tst-materiel","tst-cordes","campagne","camion","tst-conso","tst-dotation","tst-levage","tst-camion"];out.sort(function(a,b){return ord.indexOf(a.id)-ord.indexOf(b.id);});return out;}
 function sectionsUnder(gid){var out=[];childrenOf(gid).forEach(function(c){if(secById(c.id))out.push(c);else if(grpById(c.id))out=out.concat(sectionsUnder(c.id));});return out;}
 function secById(id){return SECTIONS.filter(function(s){return s.id===id;})[0]||null;}
 
@@ -412,7 +430,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="58";
+var APPVER="59";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -432,7 +450,7 @@ var admin={on:false,demo:false,token:"",draft:null,busy:false,msg:"",ok:"",arm:"
    scope null = admin complet (Alexis). Le jeton GitHub de publication est fourni
    dans la clé après « ~ » (jamais stocké dans le code public). */
 var KEYS={
- "miguel-rd47":{nom:"Miguel",scope:["upkctrl","dstm","vehicules"]},
+ "miguel-rd47":{nom:"Miguel",scope:["upkctrl","dstm","vehicules","ge"]},
  "david-kp28":{nom:"David",scope:["upk"]},
  "remy-nv54":{nom:"Remy",scope:["upkctrl","tst"]},
  "james-gf19":{nom:"James",scope:["upkctrl","gipfs"]},
@@ -441,8 +459,9 @@ var KEYS={
  "fabrice-ro11":{nom:"Fabrice",scope:[]},
  "leo-mc73":{nom:"Léo",scope:["maltcc","upkctrl"]}
 };
-var DOMLABEL={electro:"Électroportatif",upk:"UPK",upkctrl:"Contrôle UPK",tst:"TST",gipfs:"GIPFS",dstm:"DSTM",epi:"EPI",vehicules:"Véhicules",maltcc:"MALT/CC"};
+var DOMLABEL={electro:"Électroportatif",upk:"UPK",upkctrl:"Contrôle UPK",tst:"TST",gipfs:"GIPFS",dstm:"DSTM",epi:"EPI",vehicules:"Véhicules",maltcc:"MALT/CC",ge:"Groupe électrogène"};
 function domOf(sid){
+ if(sid==="materiel-groupe")return "ge";
  if(sid==="electroportatif")return "electro";
  if(/^upk/.test(sid))return "upk";
  if(/^gipfs/.test(sid))return "gipfs";
