@@ -7,18 +7,18 @@
  "items": [
   {
    "designation": "Honda E 20i",
-   "num": "6",
+   "num": "1",
    "famille": "Groupes électrogènes",
    "bougie": "CR5HSB",
    "huile": "0,25 L",
-   "affectation": "Camion MAN",
+   "affectation": "Réserve",
    "id": "ge1",
    "commentaire": "",
    "etat": "En service"
   },
   {
    "designation": "Honda E 20i",
-   "num": "3",
+   "num": "2",
    "famille": "Groupes électrogènes",
    "bougie": "CR5HSB",
    "huile": "0,25 L",
@@ -29,7 +29,7 @@
   },
   {
    "designation": "Honda E 20i",
-   "num": "1",
+   "num": "3",
    "famille": "Groupes électrogènes",
    "bougie": "CR5HSB",
    "huile": "0,25 L",
@@ -40,23 +40,12 @@
   },
   {
    "designation": "Honda E 20i",
-   "num": "2 / 4",
+   "num": "4",
    "famille": "Groupes électrogènes",
    "bougie": "CR5HSB",
    "huile": "0,25 L",
    "affectation": "Réserve",
-   "commentaire": "Un seul appareil portant les numéros 2 et 4",
    "id": "ge4",
-   "etat": "En service"
-  },
-  {
-   "designation": "Honda E 20i",
-   "num": "7",
-   "famille": "Groupes électrogènes",
-   "bougie": "CR5HSB",
-   "huile": "0,25 L",
-   "affectation": "Caravane",
-   "id": "ge5",
    "commentaire": "",
    "etat": "En service"
   },
@@ -67,7 +56,29 @@
    "bougie": "CR5HSB",
    "huile": "0,25 L",
    "affectation": "Unimog AT",
+   "id": "ge5",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "6",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Camion MAN",
    "id": "ge6",
+   "commentaire": "",
+   "etat": "En service"
+  },
+  {
+   "designation": "Honda E 20i",
+   "num": "7",
+   "famille": "Groupes électrogènes",
+   "bougie": "CR5HSB",
+   "huile": "0,25 L",
+   "affectation": "Caravane",
+   "id": "ge7",
    "commentaire": "",
    "etat": "En service"
   },
@@ -78,7 +89,7 @@
    "bougie": "CR5HSB",
    "huile": "0,25 L",
    "affectation": "TST",
-   "id": "ge7",
+   "id": "ge8",
    "commentaire": "",
    "etat": "En service"
   },
@@ -89,7 +100,7 @@
    "bougie": "CR4HSB",
    "huile": "0,25 L",
    "affectation": "TST",
-   "id": "ge8",
+   "id": "ge9",
    "commentaire": "",
    "etat": "En service"
   },
@@ -100,7 +111,7 @@
    "bougie": "BPR6ES",
    "huile": "0,60 L",
    "affectation": "Atelier",
-   "id": "ge9",
+   "id": "ge10",
    "commentaire": "",
    "etat": "En service"
   },
@@ -111,7 +122,7 @@
    "bougie": "BPR6ES",
    "huile": "0,60 L",
    "affectation": "Atelier",
-   "id": "ge10",
+   "id": "ge11",
    "commentaire": "",
    "etat": "En service"
   },
@@ -122,7 +133,7 @@
    "bougie": "BPR6ES",
    "huile": "0,60 L",
    "affectation": "Atelier",
-   "id": "ge11",
+   "id": "ge12",
    "commentaire": "",
    "etat": "En service"
   },
@@ -134,7 +145,7 @@
    "huile": "",
    "affectation": "Atelier",
    "commentaire": "2 temps (mélange)",
-   "id": "ge12",
+   "id": "ge13",
    "etat": "En service"
   },
   {
@@ -145,7 +156,7 @@
    "huile": "",
    "affectation": "Atelier",
    "commentaire": "2 temps (mélange)",
-   "id": "ge13",
+   "id": "ge14",
    "etat": "En service"
   }
  ]

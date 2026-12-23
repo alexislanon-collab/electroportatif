@@ -399,7 +399,7 @@ SECTIONS.push(
 );
 /* ----- Matériel : Groupe électrogène (groupes, brouettes, découpeuses) ----- */
 TYPES.groupe={
- title:["designation"],group:"famille",groupSort:"natural",ok:"en service",
+ title:["designation"],group:"famille",groupSort:"natural",sortField:"num",ok:"en service",
  fields:[
   {k:"designation",l:"Modèle",req:1,full:1,dl:1},
   {k:"famille",l:"Type",dl:1,meta:"Type"},
@@ -430,7 +430,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="59";
+var APPVER="60";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
@@ -626,6 +626,7 @@ function sortItems(a){
   var gx=groupOf(x),gy=groupOf(y);
   if(gx!==gy){if(T.groupSort==="first")return gi[gx]-gi[gy];return T.groupSort==="natural"?natCmp(gx,gy):norm(gx).localeCompare(norm(gy));}
   if(T.groupSort==="first")return 0;
+  if(T.sortField){var sc=natCmp(x[T.sortField]||"",y[T.sortField]||"");if(sc)return sc;}
   return natCmp(titleText(x),titleText(y))||String(x.serie||x.icb||"").localeCompare(String(y.serie||y.icb||""));
  });
 }
