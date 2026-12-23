@@ -1,45 +1,8 @@
 {
- "config": {
-  "titre": "Châssis pour bloc béton",
-  "inventaire": "",
-  "maj": "2026-12-23"
- },
- "items": [
-  {
-   "id": "cb1",
-   "designation": "Châssis double",
-   "nombre": "18",
-   "dimension": "",
-   "masse": "",
-   "capacite": "",
-   "photo": "",
-   "localisation": "",
-   "etat": "En service",
-   "commentaire": ""
-  },
-  {
-   "id": "cb2",
-   "designation": "Châssis simple",
-   "nombre": "4",
-   "dimension": "",
-   "masse": "",
-   "capacite": "",
-   "photo": "",
-   "localisation": "",
-   "etat": "En service",
-   "commentaire": ""
-  },
-  {
-   "id": "cb3",
-   "designation": "Châssis « ski »",
-   "nombre": "6",
-   "dimension": "",
-   "masse": "",
-   "capacite": "2 blocs béton",
-   "photo": "",
-   "localisation": "",
-   "etat": "En service",
-   "commentaire": ""
-  }
- ]
-}
+"config":{"titre":"Châssis pour bloc béton","inventaire":"","maj":"2026-12-23"},
+"items":[
+  {"id":"cb3","designation":"Châssis « ski »","nombre":"6","dimension":"","masse":"","capacite":"2 blocs béton","photo":"","localisation":"","etat":"En service","commentaire":""},
+  {"id":"cb1","designation":"Châssis double","nombre":"18","dimension":"","masse":"","capacite":"","photo":"","localisation":"","etat":"En service","commentaire":""},
+  {"id":"cb2","designation":"Châssis simple","nombre":"4","dimension":"","masse":"","capacite":"","photo":"","localisation":"","etat":"En service","commentaire":""},
+  {"designation":"Châssis STH","nombre":0,"dimension":"","masse":"","capacite":"","photo":"","localisation":"","etat":"À commander","commentaire":"","id":"cb004"}
+]}
