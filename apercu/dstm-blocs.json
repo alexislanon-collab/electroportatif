@@ -1,0 +1,36 @@
+{
+ "config": {
+  "titre": "Blocs béton",
+  "inventaire": "",
+  "maj": "2026-12-23"
+ },
+ "items": [
+  {
+   "id": "bb1",
+   "designation": "Bloc béton STH",
+   "nombre": "",
+   "dimension": "",
+   "localisation": "",
+   "etat": "En service",
+   "commentaire": ""
+  },
+  {
+   "id": "bb2",
+   "designation": "Bloc béton pour poteau bois",
+   "nombre": "",
+   "dimension": "",
+   "localisation": "",
+   "etat": "En service",
+   "commentaire": ""
+  },
+  {
+   "id": "bb3",
+   "designation": "Bloc béton « plat »",
+   "nombre": "",
+   "dimension": "",
+   "localisation": "",
+   "etat": "En service",
+   "commentaire": ""
+  }
+ ]
+}
