@@ -1,6 +1,8 @@
 {
 "config":{"titre":"LeQ véhicules","inventaire":"","maj":"2026-12-23"},
 "items":[
+  {"designation":"LeQ camion TST","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"","localisation":"Camion TST","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xg029"},
+  {"designation":"LeQ CDO","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"","localisation":"CDO","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xg030"},
   {"designation":"LeQ Kubota","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQVKUB","localisation":"Kubota","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xg7"},
   {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQV110","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / pince","id":"xg017"},
   {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"2 m","section":"35 mm²","icb":"LEQV12","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / pince","id":"xg020"},
@@ -14,5 +16,6 @@
   {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQV310","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / pince","id":"xg019"},
   {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQV410","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / étau","id":"xg022"},
   {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQV510","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / étau","id":"xg023"},
-  {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQV610","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / étau","id":"xg024"}
+  {"designation":"LeQ Support de LeQ (Location de grue, merlo, nacelle…)","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"LEQV610","localisation":"Support de LeQ (Location de grue, merlo, nacelle…)","date_ctrl":"23/12/2026","etat":"En service","commentaire":"étau / étau","id":"xg024"},
+  {"designation":"LeQ Zetros","famille":"Véhicules / engins","tension":"","longueur":"10 m","section":"35 mm²","icb":"","localisation":"Zetros","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xg028"}
 ]}
