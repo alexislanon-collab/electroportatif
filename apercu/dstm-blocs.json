@@ -1,51 +1,7 @@
 {
- "config": {
-  "titre": "Blocs béton",
-  "inventaire": "",
-  "maj": "2026-12-23"
- },
- "items": [
-  {
-   "id": "bb1",
-   "designation": "Bloc béton STH",
-   "ft": "",
-   "poids": "",
-   "nombre": "",
-   "diametre": "",
-   "longueur": "",
-   "largeur": "",
-   "hauteur": "",
-   "localisation": "",
-   "etat": "En service",
-   "commentaire": ""
-  },
-  {
-   "id": "bb2",
-   "designation": "Bloc béton pour poteau bois",
-   "ft": "",
-   "poids": "",
-   "nombre": "",
-   "diametre": "",
-   "longueur": "",
-   "largeur": "",
-   "hauteur": "",
-   "localisation": "",
-   "etat": "En service",
-   "commentaire": ""
-  },
-  {
-   "id": "bb3",
-   "designation": "Bloc béton « plat »",
-   "ft": "",
-   "poids": "",
-   "nombre": "96",
-   "diametre": "",
-   "longueur": "",
-   "largeur": "",
-   "hauteur": "",
-   "localisation": "",
-   "etat": "En service",
-   "commentaire": ""
-  }
- ]
-}
+"config":{"titre":"Blocs béton","inventaire":"","maj":"2026-12-23"},
+"items":[
+  {"designation":"Bloc béton « plat »","ft":"","poids":"1 tonne","nombre":96,"diametre":"","longueur":"","largeur":"","hauteur":"","localisation":"","etat":"En service","commentaire":"","id":"bb3"},
+  {"designation":"Bloc béton pour poteau bois","ft":"","poids":"","nombre":"","diametre":"","longueur":"","largeur":"","hauteur":"","localisation":"","etat":"À commander","commentaire":"","id":"bb2"},
+  {"designation":"Bloc béton STH","ft":"","poids":"","nombre":"","diametre":"","longueur":"","largeur":"","hauteur":"","localisation":"","etat":"À commander","commentaire":"","id":"bb1"}
+]}
