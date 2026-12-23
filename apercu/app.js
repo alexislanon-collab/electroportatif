@@ -441,17 +441,20 @@ SECTIONS.push({id:"dstm-blocs",nom:"Blocs béton",parent:"dstm",file:"dstm-blocs
 TYPES.chassisbloc={
  title:["designation"],groupLabel:"Châssis pour bloc béton",ok:"en service",
  fields:[
-  {k:"designation",l:"Désignation",req:1,full:1,dl:1},
+  {k:"designation",l:"Modèle",req:1,full:1,dl:1},
   {k:"nombre",l:"Nombre en stock",t:"num",meta:"Stock"},
-  {k:"dimension",l:"Dimension",dl:1,meta:"Dim."},
+  {k:"dimension",l:"Dimensions",dl:1,meta:"Dim."},
+  {k:"masse",l:"Masse",dl:1,meta:"Masse"},
+  {k:"capacite",l:"Capacité",dl:1,meta:"Capacité"},
+  {k:"photo",l:"Photo (lien)",t:"url"},
   {k:"localisation",l:"Localisation",dl:1,meta:"Lieu"},
   {k:"etat",l:"État",t:"status"},
   {k:"commentaire",l:"Observation",t:"area",full:1}
  ],
  status:{key:"etat",opts:[["En service","En service","ok"],["À commander","À commander","warn"],["HS","Hors service","bad"],["","Non renseigné","none"]],def:"En service"},
  autoCmd:function(i,st){return st==="À commander"?"À commander":"";},
- filters:[{k:"dimension",l:"Toutes les dimensions"}],
- pdf:[["designation","Désignation",30],["nombre","Stock",12],["dimension","Dimension",20],["localisation","Localisation",0],["$status","État",18]]
+ filters:[{k:"designation",l:"Tous les modèles"}],
+ pdf:[["designation","Modèle",24],["nombre","Stock",10],["dimension","Dimensions",20],["masse","Masse",14],["capacite","Capacité",0],["$status","État",18]]
 };
 SECTIONS.push({id:"dstm-chassisbloc",nom:"Châssis pour bloc béton",parent:"dstm",file:"dstm-chassisbloc.json",type:"chassisbloc",pre:"cb",hint:"Châssis de manutention des blocs béton"});
 var VIEWS=[{id:"campagne",nom:"Campagne de contrôle",parent:"tst",hint:"Chargement du camion, résultats, réparations"},{id:"aide",nom:"Mode d'emploi",hidden:1}];
@@ -469,7 +472,7 @@ var REPO={owner:"alexislanon-collab",repo:"electroportatif",path:"",branch:"main
 var PAGE_URL=location.origin+location.pathname;
 var TKEY="electro-gh-token";
 var DEMOKEY="demo-eel";
-var APPVER="64";
+var APPVER="65";
 function keysFor(sid){
  if(sid==="electroportatif"&&!PREVIEW)return {d:"electro-draft-v2",i:"electro-inv",o:"electro-open"};
  return {d:KP+"inv-"+sid+"-draft",i:KP+"inv-"+sid+"-inv",o:KP+"inv-"+sid+"-open"};
