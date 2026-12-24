@@ -1,7 +1,7 @@
 {
 "config":{"titre":"Terres à rouleaux","inventaire":"","maj":"2026-12-24"},
 "items":[
-  {"designation":"Terre à rouleaux","famille":"Étaux / rouleaux","tension":"90 / 225 / 400","longueur":"5 m","section":"95 mm²","icb":"","localisation":"Treuil sur remorque TESMEC","date_ctrl":"23/12/2026","etat":"En service","commentaire":"ICB à créer","id":"xe1"},
+  {"designation":"Terre à rouleaux","famille":"Étaux / rouleaux","tension":"90 / 225 / 400","longueur":"5 m","section":"95 mm²","icb":"","localisation":"Treuil sur remorque TESMEC","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xe1"},
   {"designation":"Terre à rouleaux","famille":"Étaux / rouleaux","tension":"90 / 225 / 400","longueur":"5 m","section":"95 mm²","icb":"","localisation":"Dérouleuse 4,5t TESMEC","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xe2"},
   {"designation":"Terre à rouleaux","famille":"Étaux / rouleaux","tension":"90 / 225 / 400","longueur":"5 m","section":"95 mm²","icb":"","localisation":"Caisse RIDGID \"EEL BS\"","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xe3"},
   {"designation":"Terre à rouleaux","famille":"Étaux / rouleaux","tension":"90 / 225 / 400","longueur":"5 m","section":"95 mm²","icb":"","localisation":"Caisse RIDGID \"EEL BS\"","date_ctrl":"23/12/2026","etat":"En service","commentaire":"","id":"xe4"},
