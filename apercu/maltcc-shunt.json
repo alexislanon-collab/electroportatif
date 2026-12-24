@@ -1,7 +1,7 @@
 {
 "config":{"titre":"Shunts","inventaire":"","maj":"2026-12-24"},
 "items":[
-  {"designation":"Shunt étau / pince 2 m","famille":"Étau / pince","tension":"","longueur":"2 m","section":"95 mm²","icb":"","localisation":"Support de shunt dans l'atelier","date_ctrl":"","etat":"À commander","commentaire":"Etau / pince","commander":true,"cmd_note":"","id":"xi9"},
+  {"designation":"Shunt étau / pince 2 m","famille":"Étau / pince","tension":"","longueur":"2 m","section":"95 mm²","icb":"DTB01-0017273","localisation":"Support de shunt dans l'atelier","date_ctrl":"","etat":"En service","commentaire":"Etau / pince","id":"xi9"},
   {"designation":"Shunt étau / pince 2 m","famille":"Étau / pince","tension":"","longueur":"2 m","section":"95 mm²","icb":"DTB01-0017282","localisation":"Support de shunt dans l'atelier","date_ctrl":"23/12/2026","etat":"En service","commentaire":"Etau / pince","id":"xi10"},
   {"designation":"Shunt étau / pince 2 m","famille":"Étau / pince","tension":"","longueur":"2 m","section":"95 mm²","icb":"DTB01-0017283","localisation":"Support de shunt dans l'atelier","date_ctrl":"23/12/2026","etat":"En service","commentaire":"Etau / pince","id":"xi019"},
   {"designation":"Shunt étau / pince 2 m","famille":"Étau / pince","tension":"","longueur":"2 m","section":"95 mm²","icb":"DTB01-0017284","localisation":"Support de shunt dans l'atelier","date_ctrl":"23/12/2026","etat":"En service","commentaire":"Etau / pince","id":"xi11"},
